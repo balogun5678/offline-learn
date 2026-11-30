@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LASU OfflineLearn</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0a7a4b">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>LASU OfflineLearn</h1>
+  <div id="status"></div>
+  <input id="name" placeholder="Your name or matric number">
+
+  <h2>Materials</h2>
+  <div id="list"></div>
+
+  <h2>Quiz</h2>
+  <div id="quiz"></div>
+  <button id="submitQuiz">Submit quiz</button>
+  <p id="result"></p>
+
+  <h2>Assignment draft</h2>
+  <textarea id="draft" rows="6" placeholder="Type here. It saves automatically."></textarea>
+  <p id="saved"></p>
+  <button id="submitDraft">Submit draft</button>
+
+  <script src="/db.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

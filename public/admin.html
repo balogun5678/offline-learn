@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lecturer Page</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Lecturer Page</h1>
+  <input id="key" type="password" placeholder="Lecturer password">
+
+  <h2>Publish a material</h2>
+  <input id="code" placeholder="Course code, e.g. CSC403">
+  <input id="title" placeholder="Title">
+  <textarea id="body" rows="6" placeholder="Paste the note text here"></textarea>
+  <button id="pub">Publish</button>
+  <p id="msg"></p>
+
+  <h2>Student submissions</h2>
+  <button id="refresh">Refresh</button>
+  <label><input type="checkbox" id="all" style="width:auto"> Show full history</label>
+  <table id="tbl"></table>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const H = () => ({ 'Content-Type': 'application/json', 'x-admin-key': $('key').value });
+
+    $('pub').onclick = async () => {
+      const r = await fetch('/api/materials', {
+        method: 'POST', headers: H(),
+        body: JSON.stringify({ course_code: $('code').value, title: $('title').value, body: $('body').value })
+      });
+      $('msg').textContent = r.ok ? 'Published ✔' : 'Failed (wrong password or empty fields)';
+    };
+
+    $('refresh').onclick = async () => {
+      const r = await fetch('/api/submissions', { headers: H() });
+      if (!r.ok) { $('msg').textContent = 'Wrong password'; return; }
+      let rows = await r.json();
+      if (!$('all').checked) {           // newest first, so keep the first one seen
+        const seen = new Set();
+        rows = rows.filter(x => { const k = x.student + '|' + x.type; if (seen.has(k)) return false; seen.add(k); return true; });
+      }
+      const show = x => {
+        try { const p = JSON.parse(x.payload); return x.type === 'draft' ? p.text : 'Score: ' + p.score + '/' + p.total; }
+        catch (e) { return x.payload; }
+      };
+      $('tbl').innerHTML = '<tr><th>Student</th><th>Type</th><th>Content</th><th>Time</th></tr>' +
+        rows.map(x => `<tr><td>${esc(x.student)}</td><td>${esc(x.type)}</td><td>${esc(show(x))}</td><td>${esc(x.created_at)}</td></tr>`).join('');
+    };
+    $('all').onchange = () => $('refresh').click();
+  </script>
+</body>
+</html>
