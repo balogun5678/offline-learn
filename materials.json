@@ -1,0 +1,32 @@
+[
+  {
+    "course_code": "CSC403",
+    "title": "Introduction to SQL Joins",
+    "body": "A join combines rows from two tables using a related column.\n\nINNER JOIN: matching rows only.\nLEFT JOIN: all rows from the left table plus matches.\nRIGHT JOIN: all rows from the right table plus matches.\nFULL OUTER JOIN: all rows from both tables."
+  },
+  {
+    "course_code": "CSC403",
+    "title": "Primary and Foreign Keys",
+    "body": "A primary key uniquely identifies each row in a table.\nA foreign key is a column that points to the primary key of another table, linking the two tables together.\nForeign keys protect referential integrity: you cannot link to a row that does not exist."
+  },
+  {
+    "course_code": "CSC403",
+    "title": "Database Normalisation",
+    "body": "Normalisation organises data to reduce redundancy and avoid update anomalies.\n\n1NF: every column holds a single value and every row is unique.\n2NF: 1NF, and every non-key column depends on the whole primary key.\n3NF: 2NF, and non-key columns depend only on the key, not on other non-key columns."
+  },
+  {
+    "course_code": "CSC401",
+    "title": "What is a Compiler?",
+    "body": "A compiler translates source code into machine code in phases: lexical analysis, parsing, semantic analysis and code generation."
+  },
+  {
+    "course_code": "CSC401",
+    "title": "Phases of Compilation",
+    "body": "1. Lexical analysis: turns source code into tokens.\n2. Parsing: checks the grammar and builds a parse tree.\n3. Semantic analysis: checks types and scope.\n4. Optimisation: improves the intermediate code.\n5. Code generation: produces the target machine code."
+  },
+  {
+    "course_code": "GEN",
+    "title": "Progressive Web Apps",
+    "body": "A Progressive Web App (PWA) is a website that can be installed on a phone and can work offline.\n\nIt relies on three things:\n- A service worker that stores files and handles requests when the network is down.\n- A web app manifest that gives the app its name and icon.\n- HTTPS.\n\nData created offline is kept in the browser (IndexedDB) and sent to the server when the connection returns."
+  }
+]
