@@ -17,6 +17,17 @@
   <button id="pub">Publish</button>
   <p id="msg"></p>
 
+    <h2>Add a quiz question</h2>
+  <input id="qcode" placeholder="Course code, e.g. CSC403">
+  <input id="qtext" placeholder="Question">
+  <input id="o0" placeholder="Option A">
+  <input id="o1" placeholder="Option B">
+  <input id="o2" placeholder="Option C">
+  <input id="o3" placeholder="Option D">
+  <select id="correct"><option value="0">Correct answer: A</option><option value="1">Correct answer: B</option><option value="2">Correct answer: C</option><option value="3">Correct answer: D</option></select>
+  <button id="addq">Add question</button>
+  <p id="qmsg"></p>
+
   <h2>Student submissions</h2>
   <button id="refresh">Refresh</button>
   <label><input type="checkbox" id="all" style="width:auto"> Show full history</label>
@@ -34,6 +45,15 @@
         body: JSON.stringify({ course_code: $('code').value, title: $('title').value, body: $('body').value })
       });
       $('msg').textContent = r.ok ? 'Published ✔' : 'Failed (wrong password or empty fields)';
+    };
+
+    $('addq').onclick = async () => {
+      const options = [0, 1, 2, 3].map(i => $('o' + i).value.trim()).filter(Boolean);
+      const r = await fetch('/api/questions', {
+        method: 'POST', headers: H(),
+        body: JSON.stringify({ course_code: $('qcode').value, question: $('qtext').value.trim(), options, answer: Number($('correct').value) })
+      });
+      $('qmsg').textContent = r.ok ? 'Question added ✔' : 'Failed (wrong password, empty fields, or correct answer points at an empty option)';
     };
 
     $('refresh').onclick = async () => {

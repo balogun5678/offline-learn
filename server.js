@@ -78,4 +78,10 @@ app.post('/api/sync', (req, res) => {
 app.get('/api/submissions', admin, (req, res) =>
   res.json(db.prepare('SELECT * FROM submissions ORDER BY created_at DESC').all()));
 
+app.get('/api/health', (req, res) => res.json({
+  ok: true,
+  materials: db.prepare('SELECT COUNT(*) c FROM materials').get().c,
+  questions: db.prepare('SELECT COUNT(*) c FROM questions').get().c,
+}));
+
 app.listen(process.env.PORT || 3000, () => console.log('Running on http://localhost:3000'));
